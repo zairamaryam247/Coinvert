@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinVert Icon Generator</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1A237E, #000000);
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        h1 {
+            color: #FFD700;
+            margin-bottom: 30px;
+        }
+        
+        canvas {
+            display: none;
+        }
+        
+        .preview {
+            margin: 20px 0;
+        }
+        
+        .icon-preview {
+            background: radial-gradient(circle, #1A237E, #000000);
+            border: 3px solid #FFD700;
+            border-radius: 30px;
+            padding: 40px;
+            display: inline-block;
+            margin: 20px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .icon-display {
+            font-size: 200px;
+            color: #FFD700;
+        }
+        
+        button {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+        
+        .instructions h3 {
+            color: #FFD700;
+        }
+        
+        .instructions ol {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🪙 CoinVert Icon Generator</h1>
+        
+        <div class="preview">
+            <div class="icon-preview">
+                <span class="material-icons icon-display">currency_exchange</span>
+            </div>
+        </div>
+        
+        <button onclick="generateIcon(1024, 'app_icon')">📥 Download Main Icon (1024x1024)</button>
+        <button onclick="generateIcon(432, 'app_icon_foreground')">📥 Download Foreground Icon (432x432)</button>
+        
+        <div class="instructions">
+            <h3>📋 Instructions:</h3>
+            <ol>
+                <li>Click both download buttons above</li>
+                <li>Save <code>app_icon.png</code> in: <code>assets/icon/</code></li>
+                <li>Save <code>app_icon_foreground.png</code> in: <code>assets/icon/</code></li>
+                <li>Run in terminal: <code>flutter pub get</code></li>
+                <li>Run: <code>dart run flutter_launcher_icons</code></li>
+                <li>Icons will be automatically set! 🎉</li>
+            </ol>
+        </div>
+        
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        function generateIcon(size, filename) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Create radial gradient background
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#1A237E');
+            gradient.addColorStop(1, '#000000');
+            
+            // Draw background
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw border circle
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.45, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Draw inner shadow circle
+            ctx.shadowColor = 'rgba(255, 215, 0, 0.3)';
+            ctx.shadowBlur = size * 0.03;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.stroke();
+            
+            // Reset shadow
+            ctx.shadowColor = 'transparent';
+            
+            // Draw Currency Exchange Symbol (simplified)
+            ctx.fillStyle = '#FFD700';
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = size * 0.015;
+            
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const symbolSize = size * 0.3;
+            
+            // Draw dollar sign
+            ctx.font = `bold ${symbolSize * 1.2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Draw $ symbol on left
+            ctx.fillText('$', centerX - symbolSize * 0.5, centerY);
+            
+            // Draw arrows in middle
+            ctx.beginPath();
+            // Right arrow
+            ctx.moveTo(centerX + symbolSize * 0.15, centerY - symbolSize * 0.3);
+            ctx.lineTo(centerX + symbolSize * 0.4, centerY - symbolSize * 0.3);
+            ctx.lineTo(centerX + symbolSize * 0.35, centerY - symbolSize * 0.4);
+            ctx.moveTo(centerX + symbolSize * 0.4, centerY - symbolSize * 0.3);
+            ctx.lineTo(centerX + symbolSize * 0.35, centerY - symbolSize * 0.2);
+            
+            // Left arrow
+            ctx.moveTo(centerX + symbolSize * 0.15, centerY + symbolSize * 0.3);
+            ctx.lineTo(centerX - symbolSize * 0.1, centerY + symbolSize * 0.3);
+            ctx.lineTo(centerX - symbolSize * 0.05, centerY + symbolSize * 0.4);
+            ctx.moveTo(centerX - symbolSize * 0.1, centerY + symbolSize * 0.3);
+            ctx.lineTo(centerX - symbolSize * 0.05, centerY + symbolSize * 0.2);
+            
+            ctx.stroke();
+            
+            // Draw € symbol on right
+            ctx.font = `bold ${symbolSize * 1.1}px Arial`;
+            ctx.fillText('€', centerX + symbolSize * 0.6, centerY);
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = `${filename}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            alert(`✅ ${filename}.png downloaded successfully!`);
+        }
+    </script>
+</body>
+</html>
+

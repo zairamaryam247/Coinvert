@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "2948131402",
+    "project_id": "coinvert-bb7fe",
+    "storage_bucket": "coinvert-bb7fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2948131402:android:b4dbdda21dd6ff2e1254b3",
+        "android_client_info": {
+          "package_name": "com.company.coinvert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGMejRjI3I1XKcvapCeC2I3EcnUQavis0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
